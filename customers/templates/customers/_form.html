@@ -1,0 +1,13 @@
+<form method="post" class="customer-form" data-validate novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+        <div class="field">
+            {{ field.label_tag }}
+            {{ field }}
+            {{ field.errors }}
+            <small class="field-error" aria-live="polite"></small>
+        </div>
+    {% endfor %}
+    <div class="actions"><button class="btn primary" type="submit">{{ button_text }}</button><a class="btn secondary" href="{% url 'customer_list' %}">Cancel</a></div>
+</form>

@@ -1,0 +1,10 @@
+{% extends 'customers/base.html' %}
+{% block title %}Delete Customer | Recharge Desk{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+    <h1>Delete Customer</h1>
+    <p>Remove <strong>{{ customer.name }}</strong> ({{ customer.mobile_number }}) from the customer records?</p>
+    <p class="muted">This action cannot be undone.</p>
+    <form method="post">{% csrf_token %}<div class="actions"><button class="btn danger" type="submit">Confirm Delete</button><a class="btn secondary" href="{% url 'customer_list' %}">Cancel</a></div></form>
+</section>
+{% endblock %}

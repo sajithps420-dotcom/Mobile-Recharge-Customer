@@ -1,0 +1,15 @@
+{% extends 'customers/base.html' %}
+{% block title %}Mobile Recharge Customer Record System{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="eyebrow">CUSTOMER MANAGEMENT</div>
+    <h1>Mobile Recharge Customer Record System</h1>
+    <p>Welcome to Recharge Desk. Manage customer names, mobile numbers, network operators and recharge plans in one place.</p>
+    <div class="actions"><a class="btn primary" href="{% url 'add_customer' %}">Add Customer</a><a class="btn secondary" href="{% url 'customer_list' %}">View Customers</a></div>
+</section>
+<section class="features" aria-label="Available features">
+    <article><h2>Customer details</h2><p>Keep contact information together in an organised database.</p></article>
+    <article><h2>Operator &amp; plan</h2><p>Record network providers and recharge plan information.</p></article>
+    <article><h2>Easy updates</h2><p>View, edit or remove customer records when needed.</p></article>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'customers/base.html' %}
+{% block title %}Edit Customer | Recharge Desk{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+    <a class="back" href="{% url 'customer_list' %}">&larr; Customer records</a>
+    <h1>Edit Customer</h1><p class="muted">Update the existing customer details.</p>
+    {% include 'customers/_form.html' with button_text='Save Changes' %}
+</section>
+{% endblock %}

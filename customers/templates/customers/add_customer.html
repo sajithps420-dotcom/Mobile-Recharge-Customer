@@ -1,0 +1,9 @@
+{% extends 'customers/base.html' %}
+{% block title %}Add Customer | Recharge Desk{% endblock %}
+{% block content %}
+<section class="panel form-panel">
+    <a class="back" href="{% url 'customer_list' %}">&larr; Customer records</a>
+    <h1>Add Customer</h1><p class="muted">Enter all four details to create a new customer record.</p>
+    {% include 'customers/_form.html' with button_text='Save Customer' %}
+</section>
+{% endblock %}

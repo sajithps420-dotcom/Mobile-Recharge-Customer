@@ -1,0 +1,13 @@
+{% extends 'customers/base.html' %}
+{% block title %}View Customers | Recharge Desk{% endblock %}
+{% block content %}
+<section class="panel">
+    <div class="section-head"><div><div class="eyebrow">DIRECTORY</div><h1>View Customers</h1><p class="muted">{{ customers|length }} customer record{{ customers|length|pluralize }}</p></div><a class="btn primary" href="{% url 'add_customer' %}">Add Customer</a></div>
+    <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Sl. No.</th><th scope="col">Name</th><th scope="col">Mobile Number</th><th scope="col">Operator</th><th scope="col">Plan</th><th scope="col">Actions</th></tr></thead>
+        <tbody>{% for customer in customers %}
+            <tr><td>{{ forloop.counter }}</td><td>{{ customer.name }}</td><td>{{ customer.mobile_number }}</td><td><span class="operator">{{ customer.operator }}</span></td><td>{{ customer.plan }}</td><td class="row-actions"><a href="{% url 'edit_customer' customer.pk %}">Edit</a><a class="danger-text" href="{% url 'delete_customer' customer.pk %}">Delete</a></td></tr>
+        {% empty %}<tr><td colspan="6" class="empty">No customers yet. Use Add Customer to create a record.</td></tr>{% endfor %}</tbody>
+    </table></div>
+</section>
+{% endblock %}
